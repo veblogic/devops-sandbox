@@ -1,0 +1,23 @@
+2025-09-28 01:47:55.675 [main] INFO  [,] c.d.sandbox.DevOpsSandboxApplication - Starting DevOpsSandboxApplication using Java 17 with PID 21380 (C:\Users\morea\Documents\code\devops-sandbox\target\classes started by morea in C:\Users\morea\Documents\code\devops-sandbox)
+2025-09-28 01:47:55.679 [main] INFO  [,] c.d.sandbox.DevOpsSandboxApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-28 01:47:57.572 [main] INFO  [,] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-09-28 01:47:57.595 [main] INFO  [,] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-28 01:47:57.595 [main] INFO  [,] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2025-09-28 01:47:57.707 [main] INFO  [,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-28 01:47:57.709 [main] INFO  [,] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1960 ms
+2025-09-28 01:47:58.178 [main] INFO  [,] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-09-28 01:47:58.707 [main] INFO  [,] o.s.b.a.e.web.EndpointLinksResolver - Exposing 9 endpoint(s) beneath base path '/actuator'
+2025-09-28 01:47:58.848 [main] INFO  [,] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2025-09-28 01:47:58.867 [main] INFO  [,] c.d.sandbox.DevOpsSandboxApplication - Started DevOpsSandboxApplication in 3.947 seconds (process running for 4.585)
+2025-09-28 01:48:03.215 [http-nio-8080-exec-1] INFO  [,] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-28 01:48:03.239 [http-nio-8080-exec-1] INFO  [,] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-28 01:48:03.257 [http-nio-8080-exec-1] INFO  [,] o.s.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+2025-09-28 01:48:05.353 [http-nio-8080-exec-6] INFO  [68d8467dbb67296fc3ec38ebcfd6d3c1,c3ec38ebcfd6d3c1] c.d.s.c.FailureSimulationController - GET /api/simulation/status - Retrieving simulation status [null]
+2025-09-28 01:48:05.358 [http-nio-8080-exec-6] INFO  [68d8467dbb67296fc3ec38ebcfd6d3c1,c3ec38ebcfd6d3c1] c.d.s.c.FailureSimulationController - GET /api/simulation/status - Status retrieved [null]
+2025-09-28 01:53:14.196 [http-nio-8080-exec-4] INFO  [68d847b2281bc8bf612e652f5b67c28b,612e652f5b67c28b] c.d.s.c.FailureSimulationController - GET /api/simulation/status - Retrieving simulation status [null]
+2025-09-28 01:53:14.200 [http-nio-8080-exec-4] INFO  [68d847b2281bc8bf612e652f5b67c28b,612e652f5b67c28b] c.d.s.c.FailureSimulationController - GET /api/simulation/status - Status retrieved [null]
+2025-09-28 01:53:53.120 [http-nio-8080-exec-9] INFO  [68d847d9c7b2f6309b2d84c40c6fd269,9b2d84c40c6fd269] c.d.s.c.FailureSimulationController - POST /api/simulation/stop-all - Stopping all simulations [null]
+2025-09-28 01:53:53.120 [http-nio-8080-exec-9] INFO  [68d847d9c7b2f6309b2d84c40c6fd269,9b2d84c40c6fd269] c.d.s.s.FailureSimulationService - Stopping all failure simulations
+2025-09-28 01:53:53.127 [http-nio-8080-exec-9] INFO  [68d847d9c7b2f6309b2d84c40c6fd269,9b2d84c40c6fd269] c.d.s.c.FailureSimulationController - POST /api/simulation/stop-all - All simulations stopped [null]
+2025-09-28 01:53:53.158 [http-nio-8080-exec-8] INFO  [68d847d9f796f5b744dd4f8b5e9fac7a,44dd4f8b5e9fac7a] c.d.s.c.FailureSimulationController - GET /api/simulation/status - Retrieving simulation status [null]
+2025-09-28 01:53:53.158 [http-nio-8080-exec-8] INFO  [68d847d9f796f5b744dd4f8b5e9fac7a,44dd4f8b5e9fac7a] c.d.s.c.FailureSimulationController - GET /api/simulation/status - Status retrieved [null]

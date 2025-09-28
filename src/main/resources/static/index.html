@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Sandbox - Admin Dashboard</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background: #229954;
+        }
+        
+        .btn-warning {
+            background: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+        
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .status.enabled {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.disabled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .info-item .label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-item .value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        
+        .endpoint-list {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+        
+        .endpoint-list h4 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .endpoint-list ul {
+            list-style: none;
+        }
+        
+        .endpoint-list li {
+            padding: 0.25rem 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .endpoint-list li:before {
+            content: "• ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // API utility functions
+        const api = {
+            baseUrl: '/api',
+            
+            async request(endpoint, options = {}) {
+                const url = `${this.baseUrl}${endpoint}`;
+                const response = await fetch(url, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                return response.json();
+            },
+            
+            async get(endpoint) {
+                return this.request(endpoint);
+            },
+            
+            async post(endpoint, data) {
+                return this.request(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+            }
+        };
+
+        // Main Dashboard Component
+        function Dashboard() {
+            const [simulationStatus, setSimulationStatus] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+            const [success, setSuccess] = useState(null);
+
+            // Load simulation status
+            const loadStatus = async () => {
+                try {
+                    setLoading(true);
+                    const response = await api.get('/simulation/status');
+                    setSimulationStatus(response.data);
+                    setError(null);
+                } catch (err) {
+                    setError(`Failed to load status: ${err.message}`);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            // Execute simulation command
+            const executeCommand = async (command, params = {}) => {
+                try {
+                    setLoading(true);
+                    const queryString = new URLSearchParams(params).toString();
+                    const endpoint = `/simulation/${command}${queryString ? '?' + queryString : ''}`;
+                    await api.post(endpoint);
+                    setSuccess(`Command executed successfully: ${command}`);
+                    setError(null);
+                    await loadStatus(); // Reload status
+                } catch (err) {
+                    setError(`Failed to execute command: ${err.message}`);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            // Load status on component mount
+            useEffect(() => {
+                loadStatus();
+            }, []);
+
+            if (loading && !simulationStatus) {
+                return (
+                    <div className="loading">
+                        <h3>Loading DevOps Sandbox Dashboard...</h3>
+                        <p>Please wait while we load the simulation status.</p>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>DevOps Sandbox</h1>
+                        <p>Admin Dashboard for Failure Simulation and Testing</p>
+                    </div>
+
+                    {error && (
+                        <div className="alert alert-danger">
+                            <strong>Error:</strong> {error}
+                        </div>
+                    )}
+
+                    {success && (
+                        <div className="alert alert-info">
+                            <strong>Success:</strong> {success}
+                        </div>
+                    )}
+
+                    <div className="dashboard">
+                        <SimulationStatusCard 
+                            status={simulationStatus} 
+                            onRefresh={loadStatus}
+                            loading={loading}
+                        />
+                        
+                        <ErrorInjectionCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                        />
+                        
+                        <LatencyInjectionCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                        />
+                        
+                        <MemoryLeakCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                            status={simulationStatus}
+                        />
+                        
+                        <ThreadExhaustionCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                            status={simulationStatus}
+                        />
+                        
+                        <DeadlockCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                            status={simulationStatus}
+                        />
+                        
+                        <LogFloodCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                            status={simulationStatus}
+                        />
+                        
+                        <MetricSpikeCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                            status={simulationStatus}
+                        />
+                        
+                        <ControlPanelCard 
+                            onExecute={executeCommand}
+                            loading={loading}
+                        />
+                        
+                        <ApiEndpointsCard />
+                    </div>
+                </div>
+            );
+        }
+
+        // Simulation Status Card
+        function SimulationStatusCard({ status, onRefresh, loading }) {
+            if (!status) return null;
+
+            return (
+                <div className="card">
+                    <h3>Simulation Status</h3>
+                    <button 
+                        className="btn" 
+                        onClick={onRefresh}
+                        disabled={loading}
+                    >
+                        {loading ? 'Refreshing...' : 'Refresh Status'}
+                    </button>
+                    
+                    <div className="info-grid">
+                        <div className="info-item">
+                            <div className="label">Memory Leak</div>
+                            <div className={`status ${status.memoryLeakEnabled ? 'enabled' : 'disabled'}`}>
+                                {status.memoryLeakEnabled ? 'Enabled' : 'Disabled'}
+                            </div>
+                        </div>
+                        
+                        <div className="info-item">
+                            <div className="label">Thread Exhaustion</div>
+                            <div className={`status ${status.threadExhaustionEnabled ? 'enabled' : 'disabled'}`}>
+                                {status.threadExhaustionEnabled ? 'Enabled' : 'Disabled'}
+                            </div>
+                        </div>
+                        
+                        <div className="info-item">
+                            <div className="label">Log Flood</div>
+                            <div className={`status ${status.logFloodEnabled ? 'enabled' : 'disabled'}`}>
+                                {status.logFloodEnabled ? 'Enabled' : 'Disabled'}
+                            </div>
+                        </div>
+                        
+                        <div className="info-item">
+                            <div className="label">Metric Spike</div>
+                            <div className={`status ${status.metricSpikeEnabled ? 'enabled' : 'disabled'}`}>
+                                {status.metricSpikeEnabled ? 'Enabled' : 'Disabled'}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className="info-grid">
+                        <div className="info-item">
+                            <div className="label">Error Rate</div>
+                            <div className="value">{(status.errorRate * 100).toFixed(1)}%</div>
+                        </div>
+                        
+                        <div className="info-item">
+                            <div className="label">Latency</div>
+                            <div className="value">{status.latencyMs}ms</div>
+                        </div>
+                        
+                        <div className="info-item">
+                            <div className="label">Memory Allocations</div>
+                            <div className="value">{status.memoryLeakAllocations || 0}</div>
+                        </div>
+                        
+                        <div className="info-item">
+                            <div className="label">Log Messages</div>
+                            <div className="value">{status.logFloodCount || 0}</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Error Injection Card
+        function ErrorInjectionCard({ onExecute, loading }) {
+            const [errorRate, setErrorRate] = useState(0.1);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                onExecute('error-rate', { errorRate });
+            };
+
+            return (
+                <div className="card">
+                    <h3>Error Injection</h3>
+                    <p>Configure the error injection rate for testing error handling scenarios.</p>
+                    
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label htmlFor="errorRate">Error Rate (0.0 - 1.0)</label>
+                            <input
+                                type="number"
+                                id="errorRate"
+                                min="0"
+                                max="1"
+                                step="0.1"
+                                value={errorRate}
+                                onChange={(e) => setErrorRate(parseFloat(e.target.value))}
+                            />
+                        </div>
+                        
+                        <button type="submit" className="btn" disabled={loading}>
+                            Set Error Rate
+                        </button>
+                    </form>
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Set error rate to 0.5 to simulate 50% failure rate. 
+                        Use this to test error handling, retry mechanisms, and monitoring alerts.
+                    </div>
+                </div>
+            );
+        }
+
+        // Latency Injection Card
+        function LatencyInjectionCard({ onExecute, loading }) {
+            const [latency, setLatency] = useState(1000);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                onExecute('latency', { latencyMs: latency });
+            };
+
+            return (
+                <div className="card">
+                    <h3>Latency Injection</h3>
+                    <p>Add artificial latency to simulate slow network conditions.</p>
+                    
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label htmlFor="latency">Latency (milliseconds)</label>
+                            <input
+                                type="number"
+                                id="latency"
+                                min="0"
+                                max="30000"
+                                step="100"
+                                value={latency}
+                                onChange={(e) => setLatency(parseInt(e.target.value))}
+                            />
+                        </div>
+                        
+                        <button type="submit" className="btn" disabled={loading}>
+                            Set Latency
+                        </button>
+                    </form>
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use latency injection to test timeout handling, 
+                        performance monitoring, and user experience under slow conditions.
+                    </div>
+                </div>
+            );
+        }
+
+        // Memory Leak Card
+        function MemoryLeakCard({ onExecute, loading, status }) {
+            const isEnabled = status?.memoryLeakEnabled || false;
+
+            return (
+                <div className="card">
+                    <h3>Memory Leak Simulation</h3>
+                    <p>Simulate memory leaks by continuously allocating memory that is never released.</p>
+                    
+                    <div className="form-group">
+                        <button 
+                            className={`btn ${isEnabled ? 'btn-danger' : 'btn-success'}`}
+                            onClick={() => onExecute(isEnabled ? 'memory-leak/stop' : 'memory-leak/start')}
+                            disabled={loading}
+                        >
+                            {isEnabled ? 'Stop Memory Leak' : 'Start Memory Leak'}
+                        </button>
+                    </div>
+                    
+                    {isEnabled && (
+                        <div className="alert alert-warning">
+                            <strong>Warning:</strong> Memory leak simulation is active. 
+                            Monitor memory usage and be prepared to restart the application.
+                        </div>
+                    )}
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use this to test memory monitoring, OOM detection, 
+                        and memory-based alerting systems.
+                    </div>
+                </div>
+            );
+        }
+
+        // Thread Exhaustion Card
+        function ThreadExhaustionCard({ onExecute, loading, status }) {
+            const isEnabled = status?.threadExhaustionEnabled || false;
+
+            return (
+                <div className="card">
+                    <h3>Thread Pool Exhaustion</h3>
+                    <p>Simulate thread pool exhaustion by creating blocking threads.</p>
+                    
+                    <div className="form-group">
+                        <button 
+                            className={`btn ${isEnabled ? 'btn-danger' : 'btn-warning'}`}
+                            onClick={() => onExecute(isEnabled ? 'thread-exhaustion/stop' : 'thread-exhaustion/start')}
+                            disabled={loading}
+                        >
+                            {isEnabled ? 'Stop Thread Exhaustion' : 'Start Thread Exhaustion'}
+                        </button>
+                    </div>
+                    
+                    {isEnabled && (
+                        <div className="alert alert-warning">
+                            <strong>Warning:</strong> Thread exhaustion simulation is active. 
+                            This may cause request timeouts and degraded performance.
+                        </div>
+                    )}
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use this to test thread pool monitoring, 
+                        request queuing, and thread-based alerting.
+                    </div>
+                </div>
+            );
+        }
+
+        // Deadlock Card
+        function DeadlockCard({ onExecute, loading, status }) {
+            const isEnabled = status?.deadlockEnabled || false;
+
+            return (
+                <div className="card">
+                    <h3>Deadlock Simulation</h3>
+                    <p>Create a deadlock between two threads to simulate stuck processes.</p>
+                    
+                    <div className="form-group">
+                        <button 
+                            className="btn btn-warning"
+                            onClick={() => onExecute('deadlock/create')}
+                            disabled={loading || isEnabled}
+                        >
+                            Create Deadlock
+                        </button>
+                    </div>
+                    
+                    {isEnabled && (
+                        <div className="alert alert-warning">
+                            <strong>Warning:</strong> Deadlock simulation is active. 
+                            This may cause thread starvation and performance issues.
+                        </div>
+                    )}
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use this to test deadlock detection, 
+                        thread monitoring, and automated recovery mechanisms.
+                    </div>
+                </div>
+            );
+        }
+
+        // Log Flood Card
+        function LogFloodCard({ onExecute, loading, status }) {
+            const isEnabled = status?.logFloodEnabled || false;
+
+            return (
+                <div className="card">
+                    <h3>Log Flooding</h3>
+                    <p>Generate excessive log entries to test log aggregation systems.</p>
+                    
+                    <div className="form-group">
+                        <button 
+                            className={`btn ${isEnabled ? 'btn-danger' : 'btn-warning'}`}
+                            onClick={() => onExecute(isEnabled ? 'log-flood/stop' : 'log-flood/start')}
+                            disabled={loading}
+                        >
+                            {isEnabled ? 'Stop Log Flood' : 'Start Log Flood'}
+                        </button>
+                    </div>
+                    
+                    {isEnabled && (
+                        <div className="alert alert-warning">
+                            <strong>Warning:</strong> Log flooding is active. 
+                            This may impact log storage and processing performance.
+                        </div>
+                    )}
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use this to test log aggregation, 
+                        log storage limits, and log-based monitoring systems.
+                    </div>
+                </div>
+            );
+        }
+
+        // Metric Spike Card
+        function MetricSpikeCard({ onExecute, loading, status }) {
+            const isEnabled = status?.metricSpikeEnabled || false;
+
+            return (
+                <div className="card">
+                    <h3>Metric Spike</h3>
+                    <p>Generate rapidly increasing metric values to test alerting systems.</p>
+                    
+                    <div className="form-group">
+                        <button 
+                            className={`btn ${isEnabled ? 'btn-danger' : 'btn-warning'}`}
+                            onClick={() => onExecute(isEnabled ? 'metric-spike/stop' : 'metric-spike/start')}
+                            disabled={loading}
+                        >
+                            {isEnabled ? 'Stop Metric Spike' : 'Start Metric Spike'}
+                        </button>
+                    </div>
+                    
+                    {isEnabled && (
+                        <div className="alert alert-warning">
+                            <strong>Warning:</strong> Metric spike simulation is active. 
+                            This may trigger monitoring alerts and notifications.
+                        </div>
+                    )}
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use this to test metric alerting, 
+                        threshold monitoring, and notification systems.
+                    </div>
+                </div>
+            );
+        }
+
+        // Control Panel Card
+        function ControlPanelCard({ onExecute, loading }) {
+            return (
+                <div className="card">
+                    <h3>Control Panel</h3>
+                    <p>Global controls for all simulations.</p>
+                    
+                    <div className="form-group">
+                        <button 
+                            className="btn btn-danger"
+                            onClick={() => onExecute('stop-all')}
+                            disabled={loading}
+                        >
+                            Stop All Simulations
+                        </button>
+                    </div>
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use this to quickly stop all active simulations 
+                        and return the system to a normal state.
+                    </div>
+                </div>
+            );
+        }
+
+        // API Endpoints Card
+        function ApiEndpointsCard() {
+            const endpoints = [
+                'GET /api/health - Health check endpoint',
+                'GET /api/version - Version information',
+                'GET /api/slow?delayMs=1000 - Simulate slow response',
+                'GET /api/error?statusCode=500 - Simulate error response',
+                'GET /api/load?durationMs=5000&intensity=5 - Generate CPU load',
+                'GET /api/rate-limited - Test rate limiting',
+                'GET /api/call-external - Simulate external service call',
+                'GET /api/items - CRUD operations for items',
+                'GET /actuator/prometheus - Prometheus metrics',
+                'GET /actuator/health - Detailed health information'
+            ];
+
+            return (
+                <div className="card">
+                    <h3>API Endpoints</h3>
+                    <p>Available endpoints for testing and monitoring.</p>
+                    
+                    <div className="endpoint-list">
+                        <h4>Core Endpoints:</h4>
+                        <ul>
+                            {endpoints.map((endpoint, index) => (
+                                <li key={index}>{endpoint}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    
+                    <div className="alert alert-info">
+                        <strong>Tip:</strong> Use these endpoints to test various scenarios 
+                        and monitor system behavior under different conditions.
+                    </div>
+                </div>
+            );
+        }
+
+        // Render the application
+        ReactDOM.render(<Dashboard />, document.getElementById('root'));
+    </script>
+</body>
+</html>

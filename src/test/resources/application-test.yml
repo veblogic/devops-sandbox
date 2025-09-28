@@ -1,0 +1,83 @@
+# Test Configuration for DevOps Sandbox Application
+# This file configures the application for testing environments
+
+server:
+  port: 0  # Random port for tests
+
+spring:
+  application:
+    name: devops-sandbox-test
+  
+  # Disable security for tests
+  security:
+    user:
+      name: test
+      password: test
+
+# Actuator endpoints configuration for testing
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Test-specific failure simulation settings
+devops-sandbox:
+  failure-simulation:
+    error-rate: 0.0
+    latency-ms: 0
+    memory-leak:
+      enabled: false
+      allocation-size-mb: 1  # Smaller allocation for tests
+      interval-ms: 100  # Faster interval for tests
+    thread-exhaustion:
+      enabled: false
+      blocking-duration-ms: 1000  # Shorter duration for tests
+    deadlock:
+      enabled: false
+    rate-limit:
+      enabled: false
+      requests-per-minute: 1000  # Higher limit for tests
+      burst-capacity: 100
+    external-dependency:
+      enabled: false
+      failure-rate: 0.0
+      latency-ms: 0
+      timeout-ms: 1000  # Shorter timeout for tests
+    database:
+      enabled: false
+      failure-rate: 0.0
+      slow-query-ms: 0
+    dns:
+      enabled: false
+      failure-rate: 0.0
+      slow-resolution-ms: 0
+    tls:
+      enabled: false
+      failure-rate: 0.0
+    log-flood:
+      enabled: false
+      logs-per-second: 10  # Lower rate for tests
+    metric-spike:
+      enabled: false
+      spike-value: 100
+
+# Logging configuration for tests
+logging:
+  level:
+    com.devops.sandbox: DEBUG
+    org.springframework.web: WARN
+    org.springframework.boot.actuate: WARN
+    org.springframework.test: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
